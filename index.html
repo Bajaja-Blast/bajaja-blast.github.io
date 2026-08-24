@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Caslin Woodall — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0e12;
+    --panel: #121820;
+    --panel-border: #232c36;
+    --panel-border-lit: #3a4956;
+    --text: #dce3e8;
+    --text-dim: #7c8895;
+    --accent-amber: #e8a33d;
+    --accent-green: #4fd1ae;
+    --font-display: 'Space Grotesk', sans-serif;
+    --font-body: 'IBM Plex Sans', sans-serif;
+    --font-mono: 'IBM Plex Mono', monospace;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    line-height: 1.6;
+    background-image:
+      radial-gradient(circle at 15% 0%, rgba(79, 209, 174, 0.04), transparent 45%),
+      radial-gradient(circle at 85% 20%, rgba(232, 163, 61, 0.04), transparent 45%);
+  }
+
+  a { color: var(--accent-green); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--accent-green); outline-offset: 3px; }
+
+  .wrap { max-width: 920px; margin: 0 auto; padding: 0 24px; }
+
+  /* Status bar */
+  .statusbar {
+    border-bottom: 1px solid var(--panel-border);
+    background: rgba(18, 24, 32, 0.7);
+    backdrop-filter: blur(6px);
+    position: sticky; top: 0; z-index: 10;
+  }
+  .statusbar .wrap {
+    display: flex; align-items: center; justify-content: space-between;
+    height: 52px; font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.04em;
+  }
+  .statusbar .id { color: var(--text-dim); }
+  .statusbar .status { display: flex; align-items: center; gap: 8px; color: var(--accent-green); }
+  .dot {
+    width: 7px; height: 7px; border-radius: 50%; background: var(--accent-green);
+    box-shadow: 0 0 6px var(--accent-green);
+    animation: pulse 2.2s ease-in-out infinite;
+  }
+  @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.35; } }
+  .statusbar nav { display: flex; gap: 20px; }
+  .statusbar nav a { color: var(--text-dim); }
+  .statusbar nav a:hover { color: var(--text); text-decoration: none; }
+
+  /* Hero */
+  .hero { padding: 72px 0 40px; }
+  .eyebrow {
+    font-family: var(--font-mono); font-size: 12px; color: var(--accent-amber);
+    letter-spacing: 0.08em; margin-bottom: 14px; display: block;
+  }
+  h1 {
+    font-family: var(--font-display); font-weight: 700;
+    font-size: clamp(34px, 6vw, 56px); line-height: 1.05; letter-spacing: -0.01em;
+  }
+  .role-line {
+    font-family: var(--font-mono); font-size: 14px; color: var(--text-dim);
+    margin-top: 16px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  }
+  .role-line .arrow { color: var(--accent-green); }
+
+  .trace-wrap { margin-top: 36px; border: 1px solid var(--panel-border); background: var(--panel); border-radius: 4px; padding: 16px 16px 10px; }
+  .trace-wrap svg { width: 100%; height: auto; display: block; }
+  .trace-caption {
+    font-family: var(--font-mono); font-size: 11px; color: var(--text-dim);
+    display: flex; justify-content: space-between; margin-top: 8px; letter-spacing: 0.04em;
+  }
+  #trace-path {
+    stroke-dasharray: 1400;
+    stroke-dashoffset: 1400;
+    animation: draw 2.4s ease-out forwards 0.3s;
+  }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .dot { animation: none; }
+    #trace-path { animation: none; stroke-dashoffset: 0; }
+  }
+
+  /* Section shell */
+  section { padding: 56px 0; border-top: 1px solid var(--panel-border); }
+  .sec-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 28px; }
+  .sec-num { font-family: var(--font-mono); font-size: 12px; color: var(--accent-amber); letter-spacing: 0.08em; }
+  h2 { font-family: var(--font-display); font-size: 22px; font-weight: 500; }
+
+  /* About */
+  .about-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 40px; }
+  .about-grid p { color: var(--text-dim); max-width: 46ch; }
+  .about-grid p + p { margin-top: 14px; }
+  .specs { border: 1px solid var(--panel-border); border-radius: 4px; overflow: hidden; height: fit-content; }
+  .specs div { display: flex; justify-content: space-between; padding: 12px 16px; font-family: var(--font-mono); font-size: 12.5px; }
+  .specs div:not(:last-child) { border-bottom: 1px solid var(--panel-border); }
+  .specs span:first-child { color: var(--text-dim); }
+  .specs span:last-child { text-align: right; }
+
+  /* Projects */
+  .projects { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+  .panel-card {
+    position: relative; border: 1px solid var(--panel-border); background: var(--panel);
+    border-radius: 4px; padding: 20px; transition: border-color 0.2s ease;
+  }
+  .panel-card:hover { border-color: var(--panel-border-lit); }
+  .panel-card::before, .panel-card::after {
+    content: ""; position: absolute; width: 8px; height: 8px;
+    border: 1px solid var(--text-dim); opacity: 0.5;
+  }
+  .panel-card::before { top: -1px; left: -1px; border-right: none; border-bottom: none; }
+  .panel-card::after { bottom: -1px; right: -1px; border-left: none; border-top: none; }
+  .tag {
+    font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.06em;
+    display: inline-block; padding: 3px 8px; border-radius: 2px; margin-bottom: 12px;
+  }
+  .tag.progress { background: rgba(232, 163, 61, 0.12); color: var(--accent-amber); }
+  .tag.planned { background: rgba(124, 136, 149, 0.14); color: var(--text-dim); }
+  .panel-card h3 { font-family: var(--font-display); font-size: 16px; font-weight: 500; margin-bottom: 8px; }
+  .panel-card p { font-size: 13.5px; color: var(--text-dim); margin-bottom: 14px; }
+  .panel-card .link { font-family: var(--font-mono); font-size: 12px; }
+
+  /* Stack */
+  .stack-group { margin-bottom: 22px; }
+  .stack-group h4 {
+    font-family: var(--font-mono); font-size: 11px; color: var(--text-dim);
+    letter-spacing: 0.08em; margin-bottom: 10px; text-transform: uppercase;
+  }
+  .meter-row { display: flex; align-items: center; gap: 14px; margin-bottom: 8px; }
+  .meter-label { font-family: var(--font-mono); font-size: 13px; width: 150px; flex-shrink: 0; }
+  .meter-track { flex: 1; height: 6px; background: var(--panel); border: 1px solid var(--panel-border); border-radius: 3px; overflow: hidden; }
+  .meter-fill { height: 100%; background: var(--accent-green); }
+  .meter-fill.amber { background: var(--accent-amber); }
+  .meter-tier { font-family: var(--font-mono); font-size: 10.5px; color: var(--text-dim); width: 66px; text-align: right; flex-shrink: 0; }
+
+  /* Log */
+  .log-note {
+    border: 1px dashed var(--panel-border); border-radius: 4px; padding: 20px;
+    color: var(--text-dim); font-size: 13.5px;
+  }
+  .log-note strong { color: var(--text); font-weight: 500; }
+
+  /* Footer */
+  footer { padding: 40px 0 60px; }
+  .contact-row { display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: space-between; }
+  .contact-links { display: flex; gap: 20px; font-family: var(--font-mono); font-size: 13px; }
+  .fine-print { font-family: var(--font-mono); font-size: 11px; color: var(--text-dim); margin-top: 24px; }
+
+  @media (max-width: 640px) {
+    .about-grid { grid-template-columns: 1fr; }
+    .statusbar nav { gap: 12px; }
+    .statusbar nav a:nth-child(4) { display: none; }
+  }
+</style>
+</head>
+<body>
+
+  <div class="statusbar">
+    <div class="wrap">
+      <span class="id">CW // PORTFOLIO</span>
+      <div class="status"><span class="dot"></span>OPEN TO WORK</div>
+      <nav>
+        <a href="#about">about</a>
+        <a href="#projects">projects</a>
+        <a href="#stack">stack</a>
+        <a href="#log">log</a>
+      </nav>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <section class="hero" style="border-top:none; padding-bottom:0;">
+      <span class="eyebrow">NUCLEAR SURETY ENGINEER</span>
+      <h1>Caslin Woodall</h1>
+      <div class="role-line">
+        <span>Reactor physics &amp; weapon systems analysis</span>
+        <span class="arrow">→</span>
+        <span>computational science &amp; simulation</span>
+      </div>
+
+      <div class="trace-wrap">
+        <svg viewBox="0 0 1000 180" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+          <line x1="0" y1="45" x2="1000" y2="45" stroke="#232c36" stroke-width="1"/>
+          <line x1="0" y1="90" x2="1000" y2="90" stroke="#232c36" stroke-width="1"/>
+          <line x1="0" y1="135" x2="1000" y2="135" stroke="#232c36" stroke-width="1"/>
+          <path id="trace-path" d="M0,110 L60,110 L90,60 L120,140 L150,90 L180,90 L220,30 L260,150 L300,90 L340,95 L370,70 L400,110 L450,110 L480,50 L520,120 L560,90 L600,90 L640,20 L660,160 L700,90 L740,88 L780,100 L820,80 L860,90 L900,90 L940,60 L1000,90"
+            fill="none" stroke="#4fd1ae" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <div class="trace-caption">
+          <span>CH.1 — CAREER TRAJECTORY</span>
+          <span>t = present</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="sec-head"><span class="sec-num">SEC.01</span><h2>About</h2></div>
+      <div class="about-grid">
+        <div>
+          <p>I work as a Nuclear Surety Engineer at Anyar, Inc., producing technical analysis for the Minuteman III and Sentinel weapon systems, and building AFSIM-based simulation models for USAF mission analysis.</p>
+          <p>I'm now teaching myself software engineering and scientific computing outside of that role, aiming toward computational science and simulation work — surrogate modeling, reduced-order models, and ML applied to physics problems, where domain background actually matters.</p>
+        </div>
+        <div class="specs">
+          <div><span>Degree</span><span>MS Nuclear Eng. — Univ. of Utah</span></div>
+          <div><span>Degree</span><span>BS Physics — Westminster</span></div>
+          <div><span>Clearance</span><span>DoD Top Secret</span></div>
+          <div><span>Focus</span><span>Sim / surrogate modeling</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="sec-head"><span class="sec-num">SEC.02</span><h2>Projects</h2></div>
+      <div class="projects">
+        <div class="panel-card">
+          <span class="tag progress">IN PROGRESS</span>
+          <h3>OSRS Drop-Dry Calculator</h3>
+          <p>Probability calculator for drop-rate "dry streaks" in Old School RuneScape. Currently being debugged and cleaned up out of the working-folder repo.</p>
+          <a class="link" href="https://github.com/Bajaja-Blast/Generic-working-folder" target="_blank" rel="noopener">view source →</a>
+        </div>
+        <div class="panel-card">
+          <span class="tag planned">PLANNED</span>
+          <h3>Minecraft Cave Mapper</h3>
+          <p>Tool for mapping cave systems. Slated to move into its own repo once finished.</p>
+          <a class="link" href="https://github.com/Bajaja-Blast/Generic-working-folder" target="_blank" rel="noopener">view source →</a>
+        </div>
+        <div class="panel-card">
+          <span class="tag planned">PLANNED</span>
+          <h3>Reactor Physics Surrogate Model</h3>
+          <p>ML surrogate to approximate an expensive reactor physics calculation — first project built specifically for this portfolio.</p>
+          <span class="link" style="color: var(--text-dim);">not started yet</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="stack">
+      <div class="sec-head"><span class="sec-num">SEC.03</span><h2>Stack</h2></div>
+
+      <div class="stack-group">
+        <h4>Core</h4>
+        <div class="meter-row">
+          <span class="meter-label">Python</span>
+          <div class="meter-track"><div class="meter-fill" style="width: 85%;"></div></div>
+          <span class="meter-tier">fluent</span>
+        </div>
+        <div class="meter-row">
+          <span class="meter-label">C++</span>
+          <div class="meter-track"><div class="meter-fill" style="width: 55%;"></div></div>
+          <span class="meter-tier">working</span>
+        </div>
+        <div class="meter-row">
+          <span class="meter-label">MATLAB / Mathematica</span>
+          <div class="meter-track"><div class="meter-fill" style="width: 55%;"></div></div>
+          <span class="meter-tier">working</span>
+        </div>
+        <div class="meter-row">
+          <span class="meter-label">Fortran / EES</span>
+          <div class="meter-track"><div class="meter-fill" style="width: 40%;"></div></div>
+          <span class="meter-tier">working</span>
+        </div>
+      </div>
+
+      <div class="stack-group">
+        <h4>Systems &amp; Modeling</h4>
+        <div class="meter-row">
+          <span class="meter-label">AFSIM</span>
+          <div class="meter-track"><div class="meter-fill" style="width: 55%;"></div></div>
+          <span class="meter-tier">working</span>
+        </div>
+        <div class="meter-row">
+          <span class="meter-label">MBSE / Cameo</span>
+          <div class="meter-track"><div class="meter-fill" style="width: 40%;"></div></div>
+          <span class="meter-tier">working</span>
+        </div>
+      </div>
+
+      <div class="stack-group">
+        <h4>Currently learning</h4>
+        <div class="meter-row">
+          <span class="meter-label">Software eng. practices</span>
+          <div class="meter-track"><div class="meter-fill amber" style="width: 25%;"></div></div>
+          <span class="meter-tier">learning</span>
+        </div>
+        <div class="meter-row">
+          <span class="meter-label">PyTorch / ML</span>
+          <div class="meter-track"><div class="meter-fill amber" style="width: 15%;"></div></div>
+          <span class="meter-tier">learning</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="log">
+      <div class="sec-head"><span class="sec-num">SEC.04</span><h2>Learning Log</h2></div>
+      <div class="log-note">
+        <strong>Coming soon.</strong> This section will track progress through software fundamentals, scientific computing, and ML — updated as projects and notes get added. For now, active work lives in the
+        <a href="https://github.com/Bajaja-Blast/Generic-working-folder" target="_blank" rel="noopener">working-folder repo</a>.
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    <div class="wrap">
+      <div class="contact-row">
+        <span class="eyebrow" style="margin-bottom:0;">GET IN TOUCH</span>
+        <div class="contact-links">
+          <a href="mailto:Cazwoodall@gmail.com">Cazwoodall@gmail.com</a>
+          <a href="https://github.com/Bajaja-Blast" target="_blank" rel="noopener">github.com/Bajaja-Blast</a>
+        </div>
+      </div>
+      <div class="fine-print">LAST UPDATED: MANUAL — EDIT DATE ON DEPLOY</div>
+    </div>
+  </footer>
+
+</body>
+</html>
